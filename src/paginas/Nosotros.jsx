@@ -47,6 +47,24 @@ export default function Nosotros() {
       </Row>
 
       <section className="mt-5">
+        <h2 className="section-title">Desarrolladores</h2>
+        <Row xs={1} md={3} className="g-3">
+          <Col>
+            <Card as="article" className="h-100">
+              <Card.Body>
+                <Card.Title as="h3" className="h6">Mario Araus</Card.Title>
+                <Card.Subtitle className="text-info small mb-2">Desarrollador fullstack</Card.Subtitle>
+                <Card.Text className="text-secondary">
+                  Estudiante de Duoc UC, ramo Desarrollo Fullstack II. Hizo el frontend en React, el
+                  backend en Spring Boot y la base de datos MySQL de la tienda.
+                </Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      </section>
+
+      <section className="mt-5">
         <h2 className="section-title">Nuestro video</h2>
         {/* Ratio de bootstrap mantiene el 16:9 en cualquier pantalla */}
         <div style={{ maxWidth: 760 }}>

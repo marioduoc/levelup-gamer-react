@@ -11,6 +11,7 @@ export default function Blog() {
           <Col key={articulo.id}>
             {/* stretched-link hace que toda la tarjeta sea clickeable */}
             <Card as="article" className="h-100 position-relative">
+              <Card.Img variant="top" src={articulo.imagen} alt={articulo.titulo} className="imagen-blog" />
               <Card.Body className="d-flex flex-column">
                 <small className="text-info">{articulo.categoria}</small>
                 <Card.Title as="h2" className="h6">

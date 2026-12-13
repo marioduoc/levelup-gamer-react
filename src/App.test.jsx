@@ -99,8 +99,10 @@ describe('Navegación y páginas', () => {
   it('el blog lista los artículos y el detalle muestra el contenido', async () => {
     const usuario = userEvent.setup()
     renderizarEn('/blog')
+    expect(screen.getAllByRole('img')).toHaveLength(3)
     await usuario.click(screen.getByRole('link', { name: /periféricos/ }))
     expect(screen.getByRole('heading', { level: 1, name: /periféricos/ })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /periféricos/ })).toHaveAttribute('src', '/img/MS001.jpg')
   })
 
   it('un artículo inexistente muestra un aviso', () => {
@@ -260,7 +262,7 @@ describe('Sesión', () => {
     renderizarEn('/login')
 
     await usuario.type(screen.getByLabelText('Correo electrónico'), 'cliente@gmail.com')
-    await usuario.type(screen.getByLabelText('Contraseña'), 'Cliente123!')
+    await usuario.type(screen.getByLabelText('Contraseña'), 'Clien123!')
     await usuario.click(screen.getByRole('button', { name: 'Entrar' }))
 
     expect(await screen.findByText(/Hola, Camila/)).toBeInTheDocument()

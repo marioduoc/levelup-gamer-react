@@ -21,6 +21,7 @@ export default function DetalleBlog() {
       <small className="text-info">{articulo.categoria}</small>
       <h1>{articulo.titulo}</h1>
       <p className="text-secondary small">{formatearFecha(articulo.fecha)}</p>
+      <img src={articulo.imagen} alt={articulo.titulo} className="img-fluid rounded mb-3 imagen-blog-detalle" />
       <p>{articulo.contenido}</p>
       <Link to="/blog">← Volver al blog</Link>
     </Container>

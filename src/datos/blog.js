@@ -9,6 +9,7 @@ export const articulosBlog = [
     contenido:
       'Elegir los periféricos correctos puede marcar la diferencia entre ganar o perder esa partida clave. En esta guía repasamos mouse, teclado, audífonos, mousepad y silla: qué características priorizar según el tipo de juego que más disfrutas (FPS, MOBA, estrategia o casual) y qué rango de precio es razonable para cada categoría en el mercado chileno.',
     fecha: '2026-08-12',
+    imagen: '/img/MS001.jpg',
     categoria: 'Guías de compra',
   },
   {
@@ -19,6 +20,7 @@ export const articulosBlog = [
     contenido:
       'Vivir en un espacio reducido no es excusa para no tener un buen setup. Con soportes verticales, monitores curvos y una silla compacta puedes lograr un rincón gamer cómodo y funcional. Te mostramos ejemplos reales de nuestra comunidad y cómo distribuyeron cada elemento.',
     fecha: '2026-07-28',
+    imagen: '/img/SG001.jpg',
     categoria: 'Tips',
   },
   {
@@ -28,6 +30,7 @@ export const articulosBlog = [
     contenido:
       'Catan, Carcassonne y otros clásicos siguen siendo una excelente opción para las juntas presenciales. Te contamos la dinámica de cada uno, cuántos jugadores necesitas y por qué son un éxito seguro en cualquier reunión.',
     fecha: '2026-06-15',
+    imagen: '/img/JM001.jpg',
     categoria: 'Comunidad',
   },
 ]
