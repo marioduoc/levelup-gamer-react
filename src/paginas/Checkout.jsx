@@ -45,6 +45,15 @@ export default function Checkout({ carrito, onPagoRealizado }) {
     })
   }
 
+
+  // valida solo el campo que el usuario acaba de dejar, así el error aparece al tiro
+  function revisarCampo(e) {
+    const { name } = e.target
+    if (!name) return
+    const encontrados = validarCheckout(datos)
+    setErrores((anterior) => ({ ...anterior, [name]: encontrados[name] }))
+  }
+
   async function enviar(e) {
     e.preventDefault()
     const erroresEncontrados = validarCheckout(datos)
@@ -76,41 +85,41 @@ export default function Checkout({ carrito, onPagoRealizado }) {
 
       <Row className="g-4">
         <Col lg={7}>
-          <Form noValidate onSubmit={enviar}>
+          <Form noValidate onSubmit={enviar} onBlur={revisarCampo}>
             <h2 className="h5">Información del cliente</h2>
             <Row>
               <Col md={6}>
                 <CampoFormulario id="nombre" label="Nombre *" error={errores.nombre}>
-                  <Form.Control name="nombre" value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
+                  <Form.Control name="nombre" autoComplete="given-name" value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
                 </CampoFormulario>
               </Col>
               <Col md={6}>
                 <CampoFormulario id="apellidos" label="Apellidos *" error={errores.apellidos}>
-                  <Form.Control name="apellidos" value={datos.apellidos} onChange={cambiar} isInvalid={!!errores.apellidos} />
+                  <Form.Control name="apellidos" autoComplete="family-name" value={datos.apellidos} onChange={cambiar} isInvalid={!!errores.apellidos} />
                 </CampoFormulario>
               </Col>
             </Row>
-            <CampoFormulario id="correo" label="Correo *" error={errores.correo}>
-              <Form.Control type="email" name="correo" value={datos.correo} onChange={cambiar} isInvalid={!!errores.correo} />
+            <CampoFormulario id="correo" ayuda="Aquí te llega la boleta. Se aceptan correos @duoc.cl, @profesor.duoc.cl o @gmail.com." label="Correo *" error={errores.correo}>
+              <Form.Control type="email" name="correo" autoComplete="email" value={datos.correo} onChange={cambiar} isInvalid={!!errores.correo} />
             </CampoFormulario>
 
             <h2 className="h5 mt-4">Dirección de entrega</h2>
             <Row>
               <Col md={8}>
                 <CampoFormulario id="calle" label="Calle *" error={errores.calle}>
-                  <Form.Control name="calle" value={datos.calle} onChange={cambiar} isInvalid={!!errores.calle} />
+                  <Form.Control name="calle" autoComplete="address-line1" placeholder="Ej: Av. Concha y Toro 1340" value={datos.calle} onChange={cambiar} isInvalid={!!errores.calle} />
                 </CampoFormulario>
               </Col>
               <Col md={4}>
                 <CampoFormulario id="departamento" label="Departamento (opcional)">
-                  <Form.Control name="departamento" placeholder="Ej: 603" value={datos.departamento} onChange={cambiar} />
+                  <Form.Control name="departamento" autoComplete="address-line2" placeholder="Ej: 603" value={datos.departamento} onChange={cambiar} />
                 </CampoFormulario>
               </Col>
             </Row>
             <Row>
               <Col md={6}>
                 <CampoFormulario id="region" label="Región *" error={errores.region}>
-                  <Form.Select name="region" value={datos.region} onChange={cambiar} isInvalid={!!errores.region}>
+                  <Form.Select name="region" autoComplete="address-level1" value={datos.region} onChange={cambiar} isInvalid={!!errores.region}>
                     <option value="">Selecciona una región</option>
                     {regiones.map((r) => (
                       <option key={r.nombre} value={r.nombre}>{r.nombre}</option>
@@ -120,7 +129,7 @@ export default function Checkout({ carrito, onPagoRealizado }) {
               </Col>
               <Col md={6}>
                 <CampoFormulario id="comuna" label="Comuna *" error={errores.comuna}>
-                  <Form.Select name="comuna" value={datos.comuna} onChange={cambiar} isInvalid={!!errores.comuna} disabled={!datos.region}>
+                  <Form.Select name="comuna" autoComplete="address-level2" value={datos.comuna} onChange={cambiar} isInvalid={!!errores.comuna} disabled={!datos.region}>
                     <option value="">Selecciona una comuna</option>
                     {comunasDe(datos.region).map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -130,12 +139,12 @@ export default function Checkout({ carrito, onPagoRealizado }) {
               </Col>
             </Row>
             <CampoFormulario id="indicaciones" label="Indicaciones para la entrega (opcional)">
-              <Form.Control as="textarea" rows={2} name="indicaciones" placeholder="Ej: Entre calles, color del edificio, no tiene timbre." value={datos.indicaciones} onChange={cambiar} />
+              <Form.Control as="textarea" rows={2} name="indicaciones" autoComplete="off" placeholder="Ej: Entre calles, color del edificio, no tiene timbre." value={datos.indicaciones} onChange={cambiar} />
             </CampoFormulario>
 
             <h2 className="h5 mt-4">Pago</h2>
             <CampoFormulario id="tarjeta" label="Número de tarjeta (16 dígitos) *" error={errores.tarjeta}>
-              <Form.Control name="tarjeta" inputMode="numeric" placeholder="4111 1111 1111 1111" value={datos.tarjeta} onChange={cambiar} isInvalid={!!errores.tarjeta} />
+              <Form.Control name="tarjeta" autoComplete="cc-number" inputMode="numeric" placeholder="4111 1111 1111 1111" value={datos.tarjeta} onChange={cambiar} isInvalid={!!errores.tarjeta} />
               <Form.Text className="text-secondary">
                 Pago simulado: una tarjeta terminada en 0 será rechazada.
               </Form.Text>

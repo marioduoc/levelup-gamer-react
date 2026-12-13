@@ -15,6 +15,15 @@ export default function Contacto() {
     setDatos({ ...datos, [name]: value })
   }
 
+
+  // valida solo el campo que el usuario acaba de dejar, así el error aparece al tiro
+  function revisarCampo(e) {
+    const { name } = e.target
+    if (!name) return
+    const encontrados = validarContacto(datos)
+    setErrores((anterior) => ({ ...anterior, [name]: encontrados[name] }))
+  }
+
   function enviar(e) {
     e.preventDefault()
     const erroresEncontrados = validarContacto(datos)
@@ -35,13 +44,13 @@ export default function Contacto() {
         </Alert>
       )}
 
-      <Form noValidate onSubmit={enviar}>
+      <Form noValidate onSubmit={enviar} onBlur={revisarCampo}>
         <CampoFormulario id="nombre" label="Nombre" error={errores.nombre}>
-          <Form.Control name="nombre" maxLength={100} value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
+          <Form.Control name="nombre" autoComplete="name" maxLength={100} value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
         </CampoFormulario>
 
-        <CampoFormulario id="correo" label="Correo electrónico" error={errores.correo}>
-          <Form.Control type="email" name="correo" maxLength={100} value={datos.correo} onChange={cambiar} isInvalid={!!errores.correo} />
+        <CampoFormulario id="correo" ayuda="Te responderemos a este correo. Se aceptan correos @duoc.cl, @profesor.duoc.cl o @gmail.com." label="Correo electrónico" error={errores.correo}>
+          <Form.Control type="email" name="correo" autoComplete="email" placeholder="nombre@gmail.com" maxLength={100} value={datos.correo} onChange={cambiar} isInvalid={!!errores.correo} />
         </CampoFormulario>
 
         <CampoFormulario id="asunto" label="Motivo" error={errores.asunto}>
@@ -55,7 +64,7 @@ export default function Contacto() {
         </CampoFormulario>
 
         <CampoFormulario id="comentario" label="Comentario" error={errores.comentario}>
-          <Form.Control as="textarea" rows={5} name="comentario" maxLength={500} value={datos.comentario} onChange={cambiar} isInvalid={!!errores.comentario} />
+          <Form.Control as="textarea" rows={5} name="comentario" autoComplete="off" placeholder="Cuéntanos en qué te podemos ayudar" maxLength={500} value={datos.comentario} onChange={cambiar} isInvalid={!!errores.comentario} />
           <Form.Text className="text-secondary">{datos.comentario.length}/500</Form.Text>
         </CampoFormulario>
 

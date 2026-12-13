@@ -65,18 +65,18 @@ export default function FormProducto() {
         <Form noValidate onSubmit={guardar}>
           <Row>
             <Col md={4}>
-              <CampoFormulario id="codigo" label="Código *" error={errores.codigo}>
-                <Form.Control name="codigo" value={datos.codigo} onChange={cambiar} disabled={editando} isInvalid={!!errores.codigo} placeholder="JM003" />
+              <CampoFormulario id="codigo" ayuda="Dos letras de la categoría y un número, ej: JM003." label="Código *" error={errores.codigo}>
+                <Form.Control name="codigo" autoComplete="off" value={datos.codigo} onChange={cambiar} disabled={editando} isInvalid={!!errores.codigo} placeholder="JM003" />
               </CampoFormulario>
             </Col>
             <Col md={8}>
               <CampoFormulario id="nombre" label="Nombre *" error={errores.nombre}>
-                <Form.Control name="nombre" value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
+                <Form.Control name="nombre" autoComplete="off" value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
               </CampoFormulario>
             </Col>
           </Row>
           <CampoFormulario id="descripcion" label="Descripción" error={errores.descripcion}>
-            <Form.Control as="textarea" rows={3} name="descripcion" value={datos.descripcion} onChange={cambiar} isInvalid={!!errores.descripcion} />
+            <Form.Control as="textarea" rows={3} name="descripcion" autoComplete="off" value={datos.descripcion} onChange={cambiar} isInvalid={!!errores.descripcion} />
           </CampoFormulario>
           <Row>
             <Col md={6}>
@@ -90,30 +90,30 @@ export default function FormProducto() {
               </CampoFormulario>
             </Col>
             <Col md={6}>
-              <CampoFormulario id="imagen" label="Imagen (ruta)" error={errores.imagen}>
-                <Form.Control name="imagen" value={datos.imagen} onChange={cambiar} isInvalid={!!errores.imagen} />
+              <CampoFormulario id="imagen" ayuda="Ruta dentro de /img, ej: /img/JM003.jpg" label="Imagen (ruta)" error={errores.imagen}>
+                <Form.Control name="imagen" autoComplete="off" value={datos.imagen} onChange={cambiar} isInvalid={!!errores.imagen} />
               </CampoFormulario>
             </Col>
           </Row>
           <Row>
             <Col sm={6} md={3}>
               <CampoFormulario id="precio" label="Precio *" error={errores.precio}>
-                <Form.Control type="number" min={0} name="precio" value={datos.precio} onChange={cambiar} isInvalid={!!errores.precio} />
+                <Form.Control type="number" min={0} name="precio" autoComplete="off" value={datos.precio} onChange={cambiar} isInvalid={!!errores.precio} />
               </CampoFormulario>
             </Col>
             <Col sm={6} md={3}>
-              <CampoFormulario id="oferta" label="Oferta %" error={errores.oferta}>
-                <Form.Control type="number" min={0} max={100} name="oferta" value={datos.oferta} onChange={cambiar} isInvalid={!!errores.oferta} />
+              <CampoFormulario id="oferta" ayuda="0 si no tiene descuento." label="Oferta %" error={errores.oferta}>
+                <Form.Control type="number" min={0} max={100} name="oferta" autoComplete="off" value={datos.oferta} onChange={cambiar} isInvalid={!!errores.oferta} />
               </CampoFormulario>
             </Col>
             <Col sm={6} md={3}>
               <CampoFormulario id="stock" label="Stock *" error={errores.stock}>
-                <Form.Control type="number" min={0} name="stock" value={datos.stock} onChange={cambiar} isInvalid={!!errores.stock} />
+                <Form.Control type="number" min={0} name="stock" autoComplete="off" value={datos.stock} onChange={cambiar} isInvalid={!!errores.stock} />
               </CampoFormulario>
             </Col>
             <Col sm={6} md={3}>
-              <CampoFormulario id="stockCritico" label="Stock crítico *" error={errores.stockCritico}>
-                <Form.Control type="number" min={0} name="stockCritico" value={datos.stockCritico} onChange={cambiar} isInvalid={!!errores.stockCritico} />
+              <CampoFormulario id="stockCritico" ayuda="Bajo esta cantidad se avisa que quedan pocas unidades." label="Stock crítico *" error={errores.stockCritico}>
+                <Form.Control type="number" min={0} name="stockCritico" autoComplete="off" value={datos.stockCritico} onChange={cambiar} isInvalid={!!errores.stockCritico} />
               </CampoFormulario>
             </Col>
           </Row>

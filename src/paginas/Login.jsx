@@ -47,10 +47,10 @@ export default function Login() {
 
       <Form noValidate onSubmit={enviar}>
         <CampoFormulario id="correo" label="Correo electrónico">
-          <Form.Control type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} />
+          <Form.Control type="email" autoComplete="email" placeholder="nombre@duoc.cl" value={correo} onChange={(e) => setCorreo(e.target.value)} />
         </CampoFormulario>
         <CampoFormulario id="password" label="Contraseña">
-          <Form.Control type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Form.Control type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </CampoFormulario>
         <Button type="submit" variant="primary" className="w-100" disabled={enviando}>
           {enviando ? 'Entrando...' : 'Entrar'}

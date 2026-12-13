@@ -35,6 +35,15 @@ export default function Registro() {
     })
   }
 
+
+  // valida solo el campo que el usuario acaba de dejar, así el error aparece al tiro
+  function revisarCampo(e) {
+    const { name } = e.target
+    if (!name) return
+    const encontrados = validarRegistro(datos)
+    setErrores((anterior) => ({ ...anterior, [name]: encontrados[name] }))
+  }
+
   async function enviar(e) {
     e.preventDefault()
     const erroresEncontrados = validarRegistro(datos)
@@ -64,37 +73,37 @@ export default function Registro() {
 
       {mensaje && <Alert variant={mensaje.tipo}>{mensaje.texto}</Alert>}
 
-      <Form noValidate onSubmit={enviar}>
-        <CampoFormulario id="run" label="RUN (sin puntos ni guión, ej: 123456785)" error={errores.run}>
-          <Form.Control name="run" maxLength={9} value={datos.run} onChange={cambiar} isInvalid={!!errores.run} />
+      <Form noValidate onSubmit={enviar} onBlur={revisarCampo}>
+        <CampoFormulario id="run" ayuda="Incluye el dígito verificador. Si es K, escríbela al final." label="RUN (sin puntos ni guión, ej: 123456785)" error={errores.run}>
+          <Form.Control name="run" autoComplete="off" placeholder="123456785" maxLength={9} value={datos.run} onChange={cambiar} isInvalid={!!errores.run} />
         </CampoFormulario>
 
         <Row>
           <Col md={6}>
             <CampoFormulario id="nombre" label="Nombre" error={errores.nombre}>
-              <Form.Control name="nombre" maxLength={50} value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
+              <Form.Control name="nombre" autoComplete="given-name" maxLength={50} value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
             </CampoFormulario>
           </Col>
           <Col md={6}>
             <CampoFormulario id="apellidos" label="Apellidos" error={errores.apellidos}>
-              <Form.Control name="apellidos" maxLength={100} value={datos.apellidos} onChange={cambiar} isInvalid={!!errores.apellidos} />
+              <Form.Control name="apellidos" autoComplete="family-name" maxLength={100} value={datos.apellidos} onChange={cambiar} isInvalid={!!errores.apellidos} />
             </CampoFormulario>
           </Col>
         </Row>
 
-        <CampoFormulario id="correo" label="Correo electrónico" error={errores.correo}>
-          <Form.Control type="email" name="correo" maxLength={100} value={datos.correo} onChange={cambiar} isInvalid={!!errores.correo} />
+        <CampoFormulario id="correo" ayuda="Con @duoc.cl o @profesor.duoc.cl tienes 20% de descuento. También se acepta @gmail.com." label="Correo electrónico" error={errores.correo}>
+          <Form.Control type="email" name="correo" autoComplete="email" placeholder="nombre@duoc.cl" maxLength={100} value={datos.correo} onChange={cambiar} isInvalid={!!errores.correo} />
         </CampoFormulario>
 
         <Row>
           <Col md={6}>
-            <CampoFormulario id="password" label="Contraseña (4 a 10 caracteres)" error={errores.password}>
-              <Form.Control type="password" name="password" maxLength={10} value={datos.password} onChange={cambiar} isInvalid={!!errores.password} />
+            <CampoFormulario id="password" ayuda="Usa letras y números para que sea más segura." label="Contraseña (4 a 10 caracteres)" error={errores.password}>
+              <Form.Control type="password" name="password" autoComplete="new-password" maxLength={10} value={datos.password} onChange={cambiar} isInvalid={!!errores.password} />
             </CampoFormulario>
           </Col>
           <Col md={6}>
-            <CampoFormulario id="fechaNacimiento" label="Fecha de nacimiento" error={errores.fechaNacimiento}>
-              <Form.Control type="date" name="fechaNacimiento" value={datos.fechaNacimiento} onChange={cambiar} isInvalid={!!errores.fechaNacimiento} />
+            <CampoFormulario id="fechaNacimiento" ayuda="Debes ser mayor de 18 años." label="Fecha de nacimiento" error={errores.fechaNacimiento}>
+              <Form.Control type="date" name="fechaNacimiento" autoComplete="bday" value={datos.fechaNacimiento} onChange={cambiar} isInvalid={!!errores.fechaNacimiento} />
             </CampoFormulario>
           </Col>
         </Row>
@@ -102,7 +111,7 @@ export default function Registro() {
         <Row>
           <Col md={6}>
             <CampoFormulario id="region" label="Región" error={errores.region}>
-              <Form.Select name="region" value={datos.region} onChange={cambiar} isInvalid={!!errores.region}>
+              <Form.Select name="region" autoComplete="address-level1" value={datos.region} onChange={cambiar} isInvalid={!!errores.region}>
                 <option value="">Selecciona una región</option>
                 {regiones.map((r) => (
                   <option key={r.nombre} value={r.nombre}>{r.nombre}</option>
@@ -112,7 +121,7 @@ export default function Registro() {
           </Col>
           <Col md={6}>
             <CampoFormulario id="comuna" label="Comuna" error={errores.comuna}>
-              <Form.Select name="comuna" value={datos.comuna} onChange={cambiar} isInvalid={!!errores.comuna} disabled={!datos.region}>
+              <Form.Select name="comuna" autoComplete="address-level2" value={datos.comuna} onChange={cambiar} isInvalid={!!errores.comuna} disabled={!datos.region}>
                 <option value="">{datos.region ? 'Selecciona una comuna' : 'Primero selecciona una región'}</option>
                 {comunasDe(datos.region).map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -123,11 +132,11 @@ export default function Registro() {
         </Row>
 
         <CampoFormulario id="direccion" label="Dirección" error={errores.direccion}>
-          <Form.Control name="direccion" maxLength={300} value={datos.direccion} onChange={cambiar} isInvalid={!!errores.direccion} />
+          <Form.Control name="direccion" autoComplete="street-address" placeholder="Ej: Av. Concha y Toro 1340, depto 52" maxLength={300} value={datos.direccion} onChange={cambiar} isInvalid={!!errores.direccion} />
         </CampoFormulario>
 
-        <CampoFormulario id="codigoReferido" label="Código de referido (opcional)">
-          <Form.Control name="codigoReferido" value={datos.codigoReferido} onChange={cambiar} />
+        <CampoFormulario id="codigoReferido" ayuda="Si un amigo te invitó, pon su código y ambos ganan puntos LevelUp." label="Código de referido (opcional)">
+          <Form.Control name="codigoReferido" autoComplete="off" placeholder="Ej: LVLUP-AMIGO" value={datos.codigoReferido} onChange={cambiar} />
         </CampoFormulario>
 
         <Button type="submit" variant="primary" className="w-100">Registrarme</Button>

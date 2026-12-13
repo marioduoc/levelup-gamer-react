@@ -62,30 +62,30 @@ export default function FormUsuario() {
         <Form noValidate onSubmit={guardar}>
           <Row>
             <Col md={4}>
-              <CampoFormulario id="run" label="RUN *" error={errores.run}>
-                <Form.Control name="run" maxLength={9} value={datos.run} onChange={cambiar} isInvalid={!!errores.run} placeholder="123456785" />
+              <CampoFormulario id="run" ayuda="Sin puntos ni guión, con dígito verificador." label="RUN *" error={errores.run}>
+                <Form.Control name="run" autoComplete="off" maxLength={9} value={datos.run} onChange={cambiar} isInvalid={!!errores.run} placeholder="123456785" />
               </CampoFormulario>
             </Col>
             <Col md={4}>
               <CampoFormulario id="nombre" label="Nombre *" error={errores.nombre}>
-                <Form.Control name="nombre" value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
+                <Form.Control name="nombre" autoComplete="off" value={datos.nombre} onChange={cambiar} isInvalid={!!errores.nombre} />
               </CampoFormulario>
             </Col>
             <Col md={4}>
               <CampoFormulario id="apellidos" label="Apellidos *" error={errores.apellidos}>
-                <Form.Control name="apellidos" value={datos.apellidos} onChange={cambiar} isInvalid={!!errores.apellidos} />
+                <Form.Control name="apellidos" autoComplete="off" value={datos.apellidos} onChange={cambiar} isInvalid={!!errores.apellidos} />
               </CampoFormulario>
             </Col>
           </Row>
           <Row>
             <Col md={6}>
-              <CampoFormulario id="correo" label="Correo *" error={errores.correo}>
-                <Form.Control type="email" name="correo" value={datos.correo} onChange={cambiar} isInvalid={!!errores.correo} />
+              <CampoFormulario id="correo" ayuda="Se aceptan correos @duoc.cl, @profesor.duoc.cl o @gmail.com." label="Correo *" error={errores.correo}>
+                <Form.Control type="email" name="correo" autoComplete="off" value={datos.correo} onChange={cambiar} isInvalid={!!errores.correo} />
               </CampoFormulario>
             </Col>
             <Col md={6}>
               <CampoFormulario id="password" label={editando ? 'Contraseña (vacío = no cambiar)' : 'Contraseña *'} error={errores.password}>
-                <Form.Control type="password" name="password" value={datos.password} onChange={cambiar} isInvalid={!!errores.password} />
+                <Form.Control type="password" name="password" autoComplete="new-password" value={datos.password} onChange={cambiar} isInvalid={!!errores.password} />
               </CampoFormulario>
             </Col>
           </Row>
@@ -101,7 +101,7 @@ export default function FormUsuario() {
             </Col>
             <Col md={4}>
               <CampoFormulario id="fechaNacimiento" label="Fecha de nacimiento" error={errores.fechaNacimiento}>
-                <Form.Control type="date" name="fechaNacimiento" value={datos.fechaNacimiento} onChange={cambiar} isInvalid={!!errores.fechaNacimiento} />
+                <Form.Control type="date" name="fechaNacimiento" autoComplete="off" value={datos.fechaNacimiento} onChange={cambiar} isInvalid={!!errores.fechaNacimiento} />
               </CampoFormulario>
             </Col>
             <Col md={4} className="d-flex align-items-center">
@@ -111,7 +111,7 @@ export default function FormUsuario() {
           <Row>
             <Col md={6}>
               <CampoFormulario id="region" label="Región">
-                <Form.Select name="region" value={datos.region} onChange={cambiar}>
+                <Form.Select name="region" autoComplete="off" value={datos.region} onChange={cambiar}>
                   <option value="">Selecciona una región</option>
                   {regiones.map((r) => <option key={r.nombre} value={r.nombre}>{r.nombre}</option>)}
                 </Form.Select>
@@ -119,7 +119,7 @@ export default function FormUsuario() {
             </Col>
             <Col md={6}>
               <CampoFormulario id="comuna" label="Comuna">
-                <Form.Select name="comuna" value={datos.comuna} onChange={cambiar} disabled={!datos.region}>
+                <Form.Select name="comuna" autoComplete="off" value={datos.comuna} onChange={cambiar} disabled={!datos.region}>
                   <option value="">Selecciona una comuna</option>
                   {comunasDe(datos.region).map((c) => <option key={c} value={c}>{c}</option>)}
                 </Form.Select>
@@ -127,7 +127,7 @@ export default function FormUsuario() {
             </Col>
           </Row>
           <CampoFormulario id="direccion" label="Dirección" error={errores.direccion}>
-            <Form.Control name="direccion" value={datos.direccion} onChange={cambiar} isInvalid={!!errores.direccion} />
+            <Form.Control name="direccion" autoComplete="off" value={datos.direccion} onChange={cambiar} isInvalid={!!errores.direccion} />
           </CampoFormulario>
           <div className="d-flex gap-2">
             <Button type="submit">Guardar</Button>
