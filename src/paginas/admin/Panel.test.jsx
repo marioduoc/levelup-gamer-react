@@ -256,7 +256,7 @@ describe('Usuarios del panel', () => {
     expect(usuariosApi.crearUsuario).toHaveBeenCalledWith(
       expect.objectContaining({ correo: 'pedro@duoc.cl', rol: 'VENDEDOR', comuna: 'Talca', fechaNacimiento: null, activo: true }),
     )
-  })
+   }, 30000) // llena muchos campos, con cobertura se demora más
 
   it('no crea el usuario si el RUN o el correo no son válidos', async () => {
     const usuario = userEvent.setup()
