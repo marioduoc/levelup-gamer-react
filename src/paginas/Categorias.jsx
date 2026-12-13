@@ -15,7 +15,7 @@ export default function Categorias() {
   const [categorias, productos] = datos ?? [[], []]
 
   return (
-    <Container>
+    <Container as="section">
       <h1 className="section-title">Categorías</h1>
       <EstadoCarga cargando={cargando} error={error} onReintentar={recargar}>
         <Row xs={2} md={3} lg={5} className="g-3">

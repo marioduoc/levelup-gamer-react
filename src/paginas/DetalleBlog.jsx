@@ -17,7 +17,7 @@ export default function DetalleBlog() {
   }
 
   return (
-    <Container className="py-4" style={{ maxWidth: 760 }}>
+    <Container as="article" className="py-4" style={{ maxWidth: 760 }}>
       <small className="text-info">{articulo.categoria}</small>
       <h1>{articulo.titulo}</h1>
       <p className="text-secondary small">{formatearFecha(articulo.fecha)}</p>

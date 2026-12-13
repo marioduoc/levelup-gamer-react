@@ -26,7 +26,7 @@ export default function Inicio({ onAgregar }) {
         </Container>
       </section>
 
-      <Container>
+      <Container as="section">
         <h2 className="section-title">Productos destacados</h2>
         <EstadoCarga cargando={cargando} error={error} onReintentar={recargar}>
           <GrillaProductos productos={destacados} onAgregar={onAgregar} />

@@ -9,7 +9,7 @@ export default function Ofertas({ onAgregar }) {
   const { datos, cargando, error, recargar } = useDatos(() => listarProductos({ ofertas: true }))
 
   return (
-    <Container>
+    <Container as="section">
       <h1 className="section-title">Ofertas</h1>
       <p className="text-secondary">Productos con descuento por tiempo limitado.</p>
       <EstadoCarga cargando={cargando} error={error} onReintentar={recargar}>

@@ -1,8 +1,8 @@
-import { Container, Row, Col, Card } from 'react-bootstrap'
+import { Container, Row, Col, Card, Ratio } from 'react-bootstrap'
 
 export default function Nosotros() {
   return (
-    <Container className="py-4">
+    <Container as="section" className="py-4">
       <h1 className="section-title">Quiénes somos</h1>
       <p className="text-secondary" style={{ maxWidth: 760 }}>
         Level-Up Gamer es una tienda online chilena dedicada a productos para gamers. No tenemos
@@ -45,6 +45,21 @@ export default function Nosotros() {
           </Card>
         </Col>
       </Row>
+
+      <section className="mt-5">
+        <h2 className="section-title">Nuestro video</h2>
+        {/* Ratio de bootstrap mantiene el 16:9 en cualquier pantalla */}
+        <div style={{ maxWidth: 760 }}>
+          <Ratio aspectRatio="16x9">
+            <iframe
+              src="https://www.youtube.com/embed/Isa5E1wzvEc"
+              title="Video de Level-Up Gamer"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </Ratio>
+        </div>
+      </section>
     </Container>
   )
 }

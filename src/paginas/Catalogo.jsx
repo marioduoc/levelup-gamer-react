@@ -30,7 +30,7 @@ export default function Catalogo({ onAgregar }) {
   })
 
   return (
-    <Container>
+    <Container as="section">
       <h1 className="section-title">Catálogo</h1>
 
       <Row className="g-3 mb-4">

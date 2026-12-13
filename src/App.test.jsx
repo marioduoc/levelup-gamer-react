@@ -99,7 +99,7 @@ describe('Navegación y páginas', () => {
   it('el blog lista los artículos y el detalle muestra el contenido', async () => {
     const usuario = userEvent.setup()
     renderizarEn('/blog')
-    await usuario.click(screen.getByRole('heading', { name: /periféricos/ }))
+    await usuario.click(screen.getByRole('link', { name: /periféricos/ }))
     expect(screen.getByRole('heading', { level: 1, name: /periféricos/ })).toBeInTheDocument()
   })
 

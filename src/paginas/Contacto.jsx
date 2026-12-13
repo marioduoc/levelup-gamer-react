@@ -26,7 +26,7 @@ export default function Contacto() {
   }
 
   return (
-    <Container className="py-4" style={{ maxWidth: 640 }}>
+    <Container as="section" className="py-4" style={{ maxWidth: 640 }}>
       <h1 className="section-title">Contacto</h1>
 
       {enviado && (

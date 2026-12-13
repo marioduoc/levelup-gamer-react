@@ -9,7 +9,7 @@ export default function TarjetaProducto({ producto, onAgregar }) {
   const tieneOferta = producto.oferta > 0
 
   return (
-    <Card className="h-100">
+    <Card as="article" className="h-100">
       <Link to={`/producto/${producto.codigo}`}>
         <Card.Img variant="top" src={producto.imagen} alt={producto.nombre} />
       </Link>

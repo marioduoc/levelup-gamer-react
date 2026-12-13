@@ -21,7 +21,7 @@ export default function DetalleProducto({ onAgregar }) {
   }
 
   return (
-    <Container className="py-4">
+    <Container as="article" className="py-4">
       <EstadoCarga cargando={cargando}>
         {producto && (
           <>
