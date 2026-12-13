@@ -15,7 +15,6 @@ export default function Contacto() {
     setDatos({ ...datos, [name]: value })
   }
 
-
   // valida solo el campo que el usuario acaba de dejar, así el error aparece al tiro
   function revisarCampo(e) {
     const { name } = e.target
