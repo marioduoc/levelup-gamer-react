@@ -115,3 +115,80 @@ export function validarCheckout(datos) {
 
   return errores
 }
+
+export function validarLogin(datos) {
+  const errores = {}
+
+  if (!datos.correo?.trim()) {
+    errores.correo = 'El correo es requerido.'
+  } else if (!validarCorreo(datos.correo.trim())) {
+    errores.correo = 'Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com (máx. 100 caracteres).'
+  }
+  if (!datos.password) {
+    errores.password = 'La contraseña es requerida.'
+  } else if (datos.password.length < 4 || datos.password.length > 10) {
+    errores.password = 'La contraseña debe tener entre 4 y 10 caracteres.'
+  }
+
+  return errores
+}
+
+// formulario de producto del panel (nuevo y editar)
+export function validarProducto(datos) {
+  const errores = {}
+  const entero = (valor) => /^\d+$/.test(String(valor))
+
+  if (!/^[A-Z]{2}[0-9]{3}$/.test(datos.codigo || '')) {
+    errores.codigo = 'El código debe tener 2 letras y 3 números, ej: JM003.'
+  }
+  if (!datos.nombre?.trim() || datos.nombre.length > 100) {
+    errores.nombre = 'El nombre es requerido (máx. 100 caracteres).'
+  }
+  if ((datos.descripcion || '').length > 500) {
+    errores.descripcion = 'La descripción admite máx. 500 caracteres.'
+  }
+  if (datos.precio === '' || !entero(datos.precio)) {
+    errores.precio = 'El precio es requerido y no puede ser negativo.'
+  }
+  if (datos.oferta !== '' && datos.oferta != null && (!entero(datos.oferta) || Number(datos.oferta) > 100)) {
+    errores.oferta = 'La oferta va de 0 a 100.'
+  }
+  if (datos.stock === '' || !entero(datos.stock)) {
+    errores.stock = 'El stock es requerido y debe ser un número entero desde 0.'
+  }
+  if (datos.stockCritico === '' || !entero(datos.stockCritico)) {
+    errores.stockCritico = 'El stock crítico debe ser un número entero desde 0.'
+  }
+  if (!datos.categoriaId) {
+    errores.categoriaId = 'Selecciona una categoría.'
+  }
+
+  return errores
+}
+
+// formulario de usuario del panel; al editar la contraseña puede ir vacía
+export function validarUsuario(datos, editando) {
+  const errores = {}
+
+  if (!validarRun(datos.run || '')) {
+    errores.run = 'RUN inválido. Formato: 123456785 (sin puntos ni guión).'
+  }
+  if (!datos.nombre?.trim() || datos.nombre.length > 50) {
+    errores.nombre = 'El nombre es requerido (máx. 50 caracteres).'
+  }
+  if (!datos.apellidos?.trim() || datos.apellidos.length > 100) {
+    errores.apellidos = 'Los apellidos son requeridos (máx. 100 caracteres).'
+  }
+  if (!validarCorreo(datos.correo || '')) {
+    errores.correo = 'Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com.'
+  }
+  const sinClave = editando && !datos.password
+  if (!sinClave && (!datos.password || datos.password.length < 4 || datos.password.length > 10)) {
+    errores.password = 'La contraseña debe tener entre 4 y 10 caracteres.'
+  }
+  if (!datos.direccion?.trim() || datos.direccion.length > 300) {
+    errores.direccion = 'La dirección es requerida (máx. 300 caracteres).'
+  }
+
+  return errores
+}

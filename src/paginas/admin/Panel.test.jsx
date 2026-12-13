@@ -108,6 +108,20 @@ describe('Productos del panel', () => {
     expect(enviado).toMatchObject({ codigo: 'MS002', precio: 9990, stock: 10, stockCritico: 2, categoriaId: 6, oferta: 0 })
   })
 
+  it('con datos inválidos no llama a la API y marca los campos', async () => {
+    const usuario = userEvent.setup()
+    renderizarConSesion(<FormProducto />, { usuario: USUARIOS.admin, ruta: '/admin/productos/nuevo', patron: '/admin/productos/nuevo' })
+
+    await usuario.type(await screen.findByLabelText('Código *'), 'm1')
+    await usuario.type(screen.getByLabelText('Stock *'), '2.5')
+    await usuario.click(screen.getByRole('button', { name: 'Guardar' }))
+
+    expect(productosApi.crearProducto).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('Código *')).toHaveClass('is-invalid')
+    expect(screen.getByText('El stock es requerido y debe ser un número entero desde 0.')).toBeInTheDocument()
+    expect(screen.getByText('Selecciona una categoría.')).toBeInTheDocument()
+  })
+
   it('editar carga el producto, bloquea el código y muestra errores del backend', async () => {
     productosApi.actualizarProducto.mockImplementation(() =>
       Promise.reject({ response: { status: 400, data: { mensaje: 'Hay datos inválidos en la solicitud.', campos: { precio: 'El precio no puede ser negativo.' } } } }),
@@ -236,11 +250,25 @@ describe('Usuarios del panel', () => {
     await usuario.selectOptions(screen.getByLabelText('Rol *'), 'VENDEDOR')
     await usuario.selectOptions(screen.getByLabelText('Región'), 'Maule')
     await usuario.selectOptions(screen.getByLabelText('Comuna'), 'Talca')
+    await usuario.type(screen.getByLabelText('Dirección *'), '1 Norte 123')
     await usuario.click(screen.getByRole('button', { name: 'Guardar' }))
 
     expect(usuariosApi.crearUsuario).toHaveBeenCalledWith(
       expect.objectContaining({ correo: 'pedro@duoc.cl', rol: 'VENDEDOR', comuna: 'Talca', fechaNacimiento: null, activo: true }),
     )
+  })
+
+  it('no crea el usuario si el RUN o el correo no son válidos', async () => {
+    const usuario = userEvent.setup()
+    renderizarConSesion(<FormUsuario />, { usuario: USUARIOS.admin, ruta: '/admin/usuarios/nuevo', patron: '/admin/usuarios/nuevo' })
+
+    await usuario.type(screen.getByLabelText('RUN *'), '123456789')
+    await usuario.type(screen.getByLabelText('Correo *'), 'pedro@yahoo.com')
+    await usuario.click(screen.getByRole('button', { name: 'Guardar' }))
+
+    expect(usuariosApi.crearUsuario).not.toHaveBeenCalled()
+    expect(screen.getByText(/RUN inválido/)).toBeInTheDocument()
+    expect(screen.getByLabelText('Correo *')).toHaveClass('is-invalid')
   })
 
   it('editar carga el usuario, permite desactivarlo y muestra errores', async () => {

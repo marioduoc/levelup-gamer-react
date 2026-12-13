@@ -6,6 +6,7 @@ import EstadoCarga from '../../componentes/EstadoCarga.jsx'
 import { crearUsuario, actualizarUsuario, obtenerUsuario } from '../../api/usuariosApi.js'
 import { erroresDeCampos, mensajeError } from '../../api/cliente.js'
 import { regiones, comunasDe } from '../../datos/regiones.js'
+import { validarUsuario } from '../../utils/validaciones.js'
 
 const VACIO = {
   run: '', nombre: '', apellidos: '', correo: '', password: '', rol: 'CLIENTE',
@@ -41,6 +42,10 @@ export default function FormUsuario() {
 
   async function guardar(e) {
     e.preventDefault()
+    const encontrados = validarUsuario(datos, editando)
+    setErrores(encontrados)
+    if (Object.keys(encontrados).length > 0) return
+
     // campos vacíos van como null; password vacío al editar = no se cambia
     const cuerpo = Object.fromEntries(Object.entries(datos).map(([k, v]) => [k, v === '' ? null : v]))
     try {
@@ -126,7 +131,7 @@ export default function FormUsuario() {
               </CampoFormulario>
             </Col>
           </Row>
-          <CampoFormulario id="direccion" label="Dirección" error={errores.direccion}>
+          <CampoFormulario id="direccion" label="Dirección *" error={errores.direccion}>
             <Form.Control name="direccion" autoComplete="off" value={datos.direccion} onChange={cambiar} isInvalid={!!errores.direccion} />
           </CampoFormulario>
           <div className="d-flex gap-2">

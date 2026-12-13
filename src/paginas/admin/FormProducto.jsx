@@ -7,6 +7,7 @@ import { crearProducto, actualizarProducto, obtenerProducto } from '../../api/pr
 import { listarCategorias } from '../../api/categoriasApi.js'
 import { erroresDeCampos, mensajeError } from '../../api/cliente.js'
 import { useDatos } from '../../hooks/useDatos.js'
+import { validarProducto } from '../../utils/validaciones.js'
 
 const VACIO = {
   codigo: '', nombre: '', descripcion: '', precio: '', oferta: 0,
@@ -42,6 +43,11 @@ export default function FormProducto() {
 
   async function guardar(e) {
     e.preventDefault()
+    // primero se valida en el navegador, si hay errores no se llama a la API
+    const encontrados = validarProducto(datos)
+    setErrores(encontrados)
+    if (Object.keys(encontrados).length > 0) return
+
     const cuerpo = { ...datos }
     NUMERICOS.forEach((campo) => {
       cuerpo[campo] = cuerpo[campo] === '' ? null : Number(cuerpo[campo])

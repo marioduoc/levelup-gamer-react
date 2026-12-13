@@ -5,6 +5,9 @@ import {
   validarRegistro,
   validarContacto,
   validarCheckout,
+  validarLogin,
+  validarProducto,
+  validarUsuario,
 } from './validaciones.js'
 
 describe('validarCorreo', () => {
@@ -124,5 +127,65 @@ describe('validarCheckout', () => {
   it('detecta los campos obligatorios vacíos', () => {
     const errores = validarCheckout({})
     expect(Object.keys(errores).sort()).toEqual(['apellidos', 'calle', 'comuna', 'correo', 'nombre', 'region', 'tarjeta'])
+  })
+})
+
+describe('validarLogin', () => {
+  it('acepta correo permitido y contraseña de 4 a 10 caracteres', () => {
+    expect(validarLogin({ correo: 'ana@duoc.cl', password: 'Admin123!' })).toEqual({})
+  })
+
+  it('pide los dos campos si vienen vacíos', () => {
+    const errores = validarLogin({ correo: '', password: '' })
+    expect(errores.correo).toBe('El correo es requerido.')
+    expect(errores.password).toBe('La contraseña es requerida.')
+  })
+
+  it('rechaza otros dominios y contraseñas fuera del largo', () => {
+    expect(validarLogin({ correo: 'ana@hotmail.com', password: 'abc' })).toEqual({
+      correo: expect.stringContaining('@duoc.cl'),
+      password: 'La contraseña debe tener entre 4 y 10 caracteres.',
+    })
+    expect(validarLogin({ correo: 'ana@gmail.com', password: '12345678901' }).password).toBeDefined()
+  })
+})
+
+describe('validarProducto', () => {
+  const producto = { codigo: 'MS002', nombre: 'Mouse', descripcion: '', precio: '9990', oferta: 0, stock: '10', stockCritico: '2', categoriaId: '6' }
+
+  it('no devuelve errores con un producto correcto', () => {
+    expect(validarProducto(producto)).toEqual({})
+  })
+
+  it('el precio 0 se permite (producto gratis)', () => {
+    expect(validarProducto({ ...producto, precio: '0' })).toEqual({})
+  })
+
+  it('rechaza código mal formado, negativos, decimales en stock y oferta sobre 100', () => {
+    const errores = validarProducto({ ...producto, codigo: 'M1', precio: '-5', stock: '2.5', oferta: '120', stockCritico: '' })
+    expect(Object.keys(errores).sort()).toEqual(['codigo', 'oferta', 'precio', 'stock', 'stockCritico'])
+  })
+
+  it('exige nombre y categoría, y limita la descripción a 500', () => {
+    const errores = validarProducto({ ...producto, nombre: ' ', categoriaId: '', descripcion: 'a'.repeat(501) })
+    expect(Object.keys(errores).sort()).toEqual(['categoriaId', 'descripcion', 'nombre'])
+  })
+})
+
+describe('validarUsuario', () => {
+  const usuario = { run: '123456785', nombre: 'Pedro', apellidos: 'Pérez', correo: 'pedro@duoc.cl', password: 'clave1', direccion: 'Calle 1' }
+
+  it('no devuelve errores con datos correctos', () => {
+    expect(validarUsuario(usuario, false)).toEqual({})
+  })
+
+  it('al crear la contraseña es obligatoria, al editar puede ir vacía', () => {
+    expect(validarUsuario({ ...usuario, password: '' }, false).password).toBeDefined()
+    expect(validarUsuario({ ...usuario, password: '' }, true)).toEqual({})
+  })
+
+  it('valida RUN, correo y dirección', () => {
+    const errores = validarUsuario({ ...usuario, run: '123456789', correo: 'pedro@yahoo.com', direccion: '' }, false)
+    expect(Object.keys(errores).sort()).toEqual(['correo', 'direccion', 'run'])
   })
 })

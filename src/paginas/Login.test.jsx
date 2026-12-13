@@ -34,14 +34,44 @@ describe('Login', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
-  it('si se envía vacío muestra un error y no llama a la API', async () => {
+  it('muestra el logo y el nombre de la tienda', () => {
+    renderizar()
+    expect(screen.getByText('Tienda online para gamers')).toBeInTheDocument()
+    expect(screen.getByText('UP').closest('p')).toHaveClass('logo')
+  })
+
+  it('si se envía vacío marca los dos campos y no llama a la API', async () => {
     const usuario = userEvent.setup()
     const auth = renderizar()
 
     await usuario.click(screen.getByRole('button', { name: 'Entrar' }))
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Ingresa tu correo y contraseña.')
+    expect(screen.getByText('El correo es requerido.')).toBeInTheDocument()
+    expect(screen.getByText('La contraseña es requerida.')).toBeInTheDocument()
+    expect(screen.getByLabelText('Correo electrónico')).toHaveClass('is-invalid')
     expect(auth.iniciarSesion).not.toHaveBeenCalled()
+  })
+
+  it('rechaza un correo de otro dominio y una contraseña muy larga', async () => {
+    const usuario = userEvent.setup()
+    const auth = renderizar()
+
+    await escribirCredenciales(usuario, 'ana@hotmail.com', '12345678901')
+
+    expect(screen.getByText(/Usa un correo @duoc.cl/)).toBeInTheDocument()
+    expect(screen.getByText('La contraseña debe tener entre 4 y 10 caracteres.')).toBeInTheDocument()
+    expect(auth.iniciarSesion).not.toHaveBeenCalled()
+  })
+
+  it('el error del correo aparece al salir del campo', async () => {
+    const usuario = userEvent.setup()
+    renderizar()
+
+    await usuario.type(screen.getByLabelText('Correo electrónico'), 'ana@yahoo.com')
+    await usuario.tab()
+
+    expect(screen.getByLabelText('Correo electrónico')).toHaveClass('is-invalid')
+    expect(screen.getByLabelText('Contraseña')).not.toHaveClass('is-invalid')
   })
 
   it('muestra el mensaje del backend con credenciales incorrectas', async () => {
@@ -61,9 +91,9 @@ describe('Login', () => {
     const auth = renderizar()
     auth.iniciarSesion.mockResolvedValue(USUARIOS.cliente)
 
-    await escribirCredenciales(usuario, 'cliente@gmail.com', 'Cliente123!')
+    await escribirCredenciales(usuario, 'cliente@gmail.com', 'Clien123!')
 
-    expect(auth.iniciarSesion).toHaveBeenCalledWith('cliente@gmail.com', 'Cliente123!')
+    expect(auth.iniciarSesion).toHaveBeenCalledWith('cliente@gmail.com', 'Clien123!')
     expect(await screen.findByText('inicio')).toBeInTheDocument()
   })
 
@@ -72,7 +102,7 @@ describe('Login', () => {
     const auth = renderizar()
     auth.iniciarSesion.mockResolvedValue(USUARIOS.vendedor)
 
-    await escribirCredenciales(usuario, 'vendedor@duoc.cl', 'Vendedor123!')
+    await escribirCredenciales(usuario, 'vendedor@duoc.cl', 'Vende123!')
 
     expect(await screen.findByText('panel')).toBeInTheDocument()
   })
@@ -83,7 +113,7 @@ describe('Login', () => {
     auth.iniciarSesion.mockResolvedValue(USUARIOS.cliente)
 
     expect(screen.getByRole('alert')).toHaveTextContent('Inicia sesión para continuar.')
-    await escribirCredenciales(usuario, 'cliente@gmail.com', 'Cliente123!')
+    await escribirCredenciales(usuario, 'cliente@gmail.com', 'Clien123!')
 
     expect(await screen.findByText('checkout')).toBeInTheDocument()
   })
