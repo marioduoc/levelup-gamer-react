@@ -31,6 +31,14 @@ describe('agregarProducto', () => {
     expect(carrito[0].cantidad).toBe(2)
   })
 
+  it('con varios productos solo suma al que se repite', () => {
+    let carrito = agregarProducto([], CATAN)
+    carrito = agregarProducto(carrito, MOUSE)
+    carrito = agregarProducto(carrito, MOUSE)
+    expect(carrito.find((item) => item.codigo === 'JM001').cantidad).toBe(1)
+    expect(carrito.find((item) => item.codigo === 'MS001').cantidad).toBe(2)
+  })
+
   it('no agrega más unidades que el stock disponible', () => {
     let carrito = agregarProducto([], CATAN)
     carrito = agregarProducto(carrito, CATAN) // llega al stock (2)

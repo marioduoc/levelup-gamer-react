@@ -28,6 +28,7 @@ describe('validarRun', () => {
     expect(validarRun('111111111')).toBe(true)
     expect(validarRun('12345605K')).toBe(true) // dígito verificador K
     expect(validarRun(' 12345605k ')).toBe(true) // tolera espacios y minúscula
+    expect(validarRun('123456750')).toBe(true) // dígito verificador 0
   })
 
   it('rechaza un RUN con dígito verificador incorrecto o formato inválido', () => {

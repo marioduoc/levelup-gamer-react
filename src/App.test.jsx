@@ -142,6 +142,37 @@ describe('Flujo del carrito', () => {
     expect(screen.getByText('Catan')).toBeInTheDocument()
   })
 
+  it('en la página del carrito se pueden sumar, restar, quitar y vaciar productos', async () => {
+    const usuario = userEvent.setup()
+    localStorage.setItem('levelup_carrito', JSON.stringify([CARRITO[0], { ...CARRITO[0], codigo: 'JM002', nombre: 'Carcassonne' }]))
+    renderizarEn('/carrito')
+
+    await usuario.click(screen.getByRole('button', { name: 'Agregar una unidad de Catan' }))
+    expect(screen.getByTestId('contador-carrito')).toHaveTextContent('3')
+    await usuario.click(screen.getByRole('button', { name: 'Quitar una unidad de Catan' }))
+    expect(screen.getByTestId('contador-carrito')).toHaveTextContent('2')
+
+    await usuario.click(screen.getByRole('button', { name: 'Eliminar Carcassonne' }))
+    expect(screen.queryByText('Carcassonne')).not.toBeInTheDocument()
+
+    await usuario.click(screen.getByRole('button', { name: 'Vaciar carrito' }))
+    expect(screen.getByTestId('contador-carrito')).toHaveTextContent('0')
+    expect(JSON.parse(localStorage.getItem('levelup_carrito'))).toEqual([])
+  })
+
+  it('el botón Volver del detalle regresa a la página anterior', async () => {
+    const usuario = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/productos', '/producto/JM001']} initialIndex={1}>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+    await usuario.click(await screen.findByRole('button', { name: /Volver/ }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Catálogo' })).toBeInTheDocument()
+  })
+
   it('entrar a /compra-exitosa sin haber comprado redirige al inicio', () => {
     renderizarEn('/compra-exitosa')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Desafía tus límites')
