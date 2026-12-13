@@ -56,4 +56,17 @@ describe('BarraNavegacion', () => {
       expect(screen.getByRole('link', { name: nombre })).toBeInTheDocument()
     }
   })
+
+  it('la barra va dentro de un <header> con un <nav> adentro', () => {
+    renderizar()
+    const encabezado = screen.getByRole('banner')
+    expect(encabezado.tagName).toBe('HEADER')
+    expect(encabezado.querySelector('nav')).not.toBeNull()
+  })
+
+  it('el enlace de la página actual queda marcado como activo', () => {
+    renderizarConSesion(<BarraNavegacion cantidadCarrito={0} />, { ruta: '/blog' })
+    expect(screen.getByRole('link', { name: 'Blog' })).toHaveClass('active')
+    expect(screen.getByRole('link', { name: 'Contacto' })).not.toHaveClass('active')
+  })
 })

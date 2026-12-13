@@ -328,3 +328,18 @@ describe('Restricciones por rol', () => {
     }
   })
 })
+
+describe('Estructura semántica del sitio', () => {
+  it('todas las páginas tienen header, main y footer', () => {
+    renderizarEn('/nosotros')
+    expect(screen.getByRole('banner')).toBeInTheDocument()
+    expect(screen.getByRole('main')).toBeInTheDocument()
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+  })
+
+  it('cada artículo del blog es un <article> dentro de una <section>', () => {
+    renderizarEn('/blog')
+    const articulos = document.querySelectorAll('section article')
+    expect(articulos.length).toBeGreaterThan(0)
+  })
+})

@@ -73,4 +73,24 @@ describe('TarjetaProducto', () => {
     )
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
+
+  it('la tarjeta es un <article> y la imagen lleva el nombre como alt', () => {
+    const { container } = renderizar(CATAN)
+    expect(container.querySelector('article.card')).not.toBeNull()
+    expect(screen.getByRole('img')).toHaveAttribute('alt', 'Catan')
+  })
+
+  it('con stock bajo aparece el aviso y sin stock el botón queda deshabilitado', () => {
+    const { rerender } = renderizar({ ...CATAN, stock: 3 })
+    expect(screen.getByText('¡Últimas unidades!')).toBeInTheDocument()
+
+    rerender(
+      <MemoryRouter>
+        <TarjetaProducto producto={{ ...CATAN, stock: 0 }} onAgregar={vi.fn()} />
+      </MemoryRouter>,
+    )
+    expect(screen.queryByText('¡Últimas unidades!')).not.toBeInTheDocument()
+    expect(screen.getByText('Agotado')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Sin stock' })).toBeDisabled()
+  })
 })

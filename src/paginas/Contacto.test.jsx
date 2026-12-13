@@ -42,4 +42,15 @@ describe('Contacto (formulario controlado)', () => {
     expect(screen.getByLabelText('Nombre')).toHaveValue('')
     expect(screen.getByLabelText('Comentario')).toHaveValue('')
   })
+
+  it('al salir del correo con un dominio no permitido se marca el campo en rojo', async () => {
+    const usuario = userEvent.setup()
+    render(<Contacto />)
+    const correo = screen.getByLabelText('Correo electrónico')
+
+    expect(correo).toHaveAttribute('autocomplete', 'email')
+    await usuario.type(correo, 'ana@yahoo.com')
+    await usuario.tab()
+    expect(correo).toHaveClass('is-invalid')
+  })
 })
